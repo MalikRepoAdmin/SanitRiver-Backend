@@ -37,7 +37,7 @@ class LaporanSungaiApiController extends Controller
 
         // DIPERBAIKI: Eager load relasinya sekalian biar data sungai & gambarnya ikut keluar di JSON
         $laporansungais = $this->applySearch($query, $request->query('search'))
-            ->with(['sungai', 'gambarSungais'])
+            ->with(['sungai', 'gambarSungais', 'user'])
             ->latest()
             ->paginate(10)
             ->withQueryString();
