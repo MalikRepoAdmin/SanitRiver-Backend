@@ -7,6 +7,7 @@ use App\Models\Admin;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -203,7 +204,12 @@ class UserController extends Controller
             ], 404);
         }
 
-        $user->delete();
+	DB::transaction(function () use ($user) {
+	    $user->laporanSungais()->delete();
+
+            $user->delete();
+
+	});
 
         return response()->json([
             'status' => true,
