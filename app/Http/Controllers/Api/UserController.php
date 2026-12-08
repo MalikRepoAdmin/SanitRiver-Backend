@@ -91,10 +91,6 @@ class UserController extends Controller
      */
     public function show(string $user_id)
     {
-        if ($denied = $this->ensureAuthorized(Admin::findOrFail($user_id), 'show-user', Admin::class, true)) {
-            return $denied;
-        }
-
         // Gunakan first() biasa agar tidak melempar error crash jika tidak ditemukan
         $user = User::where('user_id', $user_id)->with(['laporanSungais.gambarSungais'])->first();
 
@@ -126,10 +122,6 @@ class UserController extends Controller
      */
     public function edit(string $user_id)
     {
-        if ($denied = $this->ensureAuthorized(Admin::findOrFail($user_id), 'edit-users', Admin::class, true)) {
-            return $denied;
-        }
-
         $user = User::where('user_id', $user_id)->first();
 
         // Handling jika user tidak ditemukan / id tidak ada
@@ -200,10 +192,6 @@ class UserController extends Controller
      */
     public function destroy(string $user_id)
     {
-        if ($denied = $this->ensureAuthorized(Admin::findOrFail($user_id), 'delete-users', Admin::class, true)) {
-            return $denied;
-        }
-
         // Ubah firstOrFail() menjadi first() biasa untuk mengaktifkan kustom handling 404
         $user = User::where('user_id', $user_id)->first();
 
