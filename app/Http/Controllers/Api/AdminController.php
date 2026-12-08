@@ -60,6 +60,8 @@ class AdminController extends Controller
             'password' => bcrypt($validated['password']),
         ]);
 
+        $admin->assignRole('admin');
+
         // Mengembalikan respon JSON melalui admin_id
         return response()->json([
             'status' => true,
