@@ -7,6 +7,7 @@ use App\Models\Admin;
 use App\Models\Sungai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class SungaiController extends Controller
 {
@@ -135,15 +136,19 @@ class SungaiController extends Controller
             ], 404);
         }
 
-        // Hapus file gambar terkait di storage jika ada
-        foreach ($sungai->gambarSungais as $g) {
-            if ($g->file_path) {
-                Storage::disk('public')->delete($g->file_path);
+        DB::transaction(function () use ($sungai) {
+       	    // Hapus file gambar terkait di storage jika ada
+            foreach ($sungai->gambarSungais as $g) {
+                if ($g->file_path) {
+                    Storage::disk('public')->delete($g->file_path);
+                }
+                $g->delete();
             }
-            $g->delete();
-        }
 
-        $sungai->delete();
+            $sungai->laporanSungais()->delete();
+
+            $sungai->delete();
+    	});
 
         return response()->json([
             'status' => true,
