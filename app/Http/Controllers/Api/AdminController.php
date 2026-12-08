@@ -73,10 +73,6 @@ class AdminController extends Controller
      */
     public function show(string $admin_id)
     {
-        if ($denied = $this->ensureAuthorized(null, 'show-admin', Admin::class, true)) {
-            return $denied;
-        }
-
         // Gunakan first() biasa agar tidak memicu crash bawaan saat data kosong
         $admin = Admin::where('admin_id', $admin_id)->with(['sungais.gambarSungais'])->first();
 
@@ -105,10 +101,6 @@ class AdminController extends Controller
      */
     public function edit(string $admin_id)
     {
-        if ($denied = $this->ensureAuthorized(null, 'edit-admins', Admin::class, true)) {
-            return $denied;
-        }
-
         $admin = Admin::where('admin_id', $admin_id)->first();
 
         if (! $admin) {
