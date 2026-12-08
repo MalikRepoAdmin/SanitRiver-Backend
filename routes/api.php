@@ -91,7 +91,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // role:admin,admin means role admin and ensure using 'admin' guard
     // regular user with admin token can't use these
     Route::middleware(['auth:admin', 'role:admin,admin'])->prefix('admin')->group(function () {
-        Route::get('/dashboard-admin', [AdminController::class, 'stats']);
+        Route::get('/dashboard-admin', [DashboardApiController::class, 'getSummaryAdmin']);
 
         // Admin and User Resource routes
         Route::middleware([
