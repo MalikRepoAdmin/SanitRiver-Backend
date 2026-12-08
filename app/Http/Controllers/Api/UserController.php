@@ -203,7 +203,12 @@ class UserController extends Controller
             ], 404);
         }
 
-        $user->delete();
+	DB::transaction(function () use ($user) {
+	    $user->laporanSungais()->delete();
+
+            $user->delete();
+
+	});
 
         return response()->json([
             'status' => true,
