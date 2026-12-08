@@ -80,6 +80,8 @@ class UserController extends Controller
             'domisili' => $request->whenFilled('domisili', fn ($value) => $value),
         ]);
 
+        $user->assignRole('user');
+
         return response()->json([
             'status' => true,
             'message' => "Profil user id {$user->user_id} berhasil ditambahkan.",
